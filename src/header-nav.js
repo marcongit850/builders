@@ -1,6 +1,6 @@
 // Shared mobile header behavior for every page that includes the site header.
 // Desktop (880px and up) keeps the existing row of links. Narrower screens
-// keep Login beside Join, and a menu button reveals About, Issues, and Login.
+// keep Login beside Join, and a menu button reveals About, Our Why, Issues, and Login.
 
 export const NAV_CSS = `
 .nav-toggle,
