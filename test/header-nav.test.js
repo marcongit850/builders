@@ -51,11 +51,12 @@ test("every header page has a menu button and a visible Login link", () => {
 
 test("home menu links stay on the page and other pages point back to home sections", () => {
   const home = readStringConst("HOME");
-  assert.match(home, /<div class="nav-menu" id="nav-menu">\s*<a href="#about">About<\/a>\s*<a href="#issues">Issues<\/a>\s*<a href="https:\/\/waltonleaders.org\/login\/builders">Login<\/a>/);
+  assert.match(home, /<div class="nav-menu" id="nav-menu">\s*<a href="#about">About<\/a>\s*<a href="\/our-why">Our Why<\/a>\s*<a href="#issues">Issues<\/a>\s*<a href="https:\/\/waltonleaders.org\/login\/builders">Login<\/a>/);
   assert.match(home, /<a class="button" href="https:\/\/waltonleaders.org\/login\/builders">Sign in<\/a>/);
   for (const name of ["JOIN", "THANKS_JOIN", "THANKS_CONTACT", "LOGIN"]) {
     const html = readStringConst(name);
     assert.match(html, /<a href="\/#about">About<\/a>/, name);
+    assert.match(html, /<a href="\/our-why">Our Why<\/a>/, name);
     assert.match(html, /<a href="\/#issues">Issues<\/a>/, name);
     assert.match(html, /<a href="https:\/\/waltonleaders.org\/login\/builders">Login<\/a>/, name);
   }
