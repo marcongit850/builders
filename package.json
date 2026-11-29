@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "check": "node --check src/index.js && node --check src/hub.js && node --check src/why-we-exist.js",
+    "check": "node --check src/index.js && node --check src/hub.js && node --check src/why-we-exist.js && node --check src/join-questions.js",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },
