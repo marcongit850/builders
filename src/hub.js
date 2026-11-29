@@ -51,11 +51,20 @@ function stringField(value) {
   return typeof value === "string" ? value : value == null ? "" : String(value);
 }
 
-export function joinApplicationPayload({ name, email, sourceUrl, form, submittedAt }) {
+export function joinApplicationPayload({ name, email, sourceUrl, form, submittedAt, answers }) {
   const fields = {};
   if (form && typeof form.entries === "function") {
     for (const [key, value] of form.entries()) {
-      if (Object.prototype.hasOwnProperty.call(fields, key)) continue;
+      const text = stringField(value);
+      if (Object.prototype.hasOwnProperty.call(fields, key)) {
+        fields[key] = fields[key] ? `${fields[key]}\n${text}` : text;
+      } else {
+        fields[key] = text;
+      }
+    }
+  }
+  if (answers && typeof answers === "object") {
+    for (const [key, value] of Object.entries(answers)) {
       fields[key] = stringField(value);
     }
   }

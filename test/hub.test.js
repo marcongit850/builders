@@ -10,6 +10,7 @@ import {
   normalizeReferralCode,
   scheduleHubForward,
 } from "../src/hub.js";
+import { sampleJoinFormFields } from "../src/join-questions.js";
 
 const registered = register(new URL("./email-hooks.js", import.meta.url));
 if (registered && typeof registered.then === "function") await registered;
@@ -30,6 +31,7 @@ function joinForm(extra = {}) {
     website: "https://example.com",
     company_fax: "",
     about: "I build here.",
+    ...sampleJoinFormFields(),
     ...extra,
   };
   for (const [key, value] of Object.entries(values)) form.set(key, value);
@@ -92,6 +94,7 @@ test("payload keeps every original form field as a string", () => {
       website: "",
       company_fax: "",
       about: "",
+      ...sampleJoinFormFields(),
     },
   });
 });
