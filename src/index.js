@@ -176,6 +176,9 @@ export default {
         const about = String(form.get("about") || "").trim();
         const answers = validateJoinAnswers(form);
         if (!name || !isEmail(email) || !phone || !company || !role || !industry || !years || answers.error) {
+          if (name && isEmail(email) && phone && company && role && industry && years && answers.error) {
+            return text(400, answers.error);
+          }
           return text(400, "Please fill in all required fields with a valid email.");
         }
         await sendMail(

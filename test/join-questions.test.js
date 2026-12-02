@@ -146,3 +146,40 @@ test("join validation requires the new answers and stores them on the hub payloa
     globalThis.fetch = original;
   }
 });
+
+const PRIVATE_TEXT = "I understand this is a private, independent group and is not affiliated with Walton County government or any county agency.";
+
+test("the private group checkbox is on the join form and required", async () => {
+  const form = applyForm(await (await get("/join")).text());
+  assert.ok(form.includes(PRIVATE_TEXT));
+  assert.match(form, /<input type="checkbox" name="private_group_understood" value="Yes" required>/);
+  assert.ok(form.indexOf('name="private_group_understood"') < form.indexOf("Submit application"));
+  assert.equal(DASH.test(PRIVATE_TEXT), false);
+});
+
+test("a join without the private group checkbox is rejected and not forwarded", async () => {
+  const env = mailbox();
+  const calls = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = (input, init) => {
+    calls.push({ input, init });
+    return Promise.resolve(new Response(null, { status: 204 }));
+  };
+  try {
+    const fields = { ...BASE_FIELDS };
+    delete fields.private_group_understood;
+    const rejected = await postJoin(fields, env);
+    assert.equal(rejected.status, 400);
+    assert.match(await rejected.text(), /private, independent group and is not affiliated with Walton County government/);
+    assert.equal(env.sent.length, 0);
+    assert.equal(calls.length, 0);
+    const jobs = [];
+    const ok = await postJoin(BASE_FIELDS, env, { waitUntil(promise) { jobs.push(promise); } });
+    assert.equal(ok.status, 303);
+    await Promise.all(jobs);
+    assert.equal(JSON.parse(calls[0].init.body).fields.private_group_understood, "Yes");
+    assert.match(env.sent[0].raw, /Private group acknowledgment: Yes/);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
