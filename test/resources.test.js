@@ -22,6 +22,9 @@ test("builders resources page stays on this domain and uses the shared list", as
   assert.match(html, /<link rel="canonical" href="https:\/\/waltonbuildersnetwork\.org\/resources">/);
   assert.match(html, /href="\/resources">Resources<\/a>/);
   assert.match(html, /Dan Curry/);
+  assert.match(html, /class="copy-box"/);
+  assert.match(html, /Dan Curry &lt;dan\.curry@mywaltonfl\.gov&gt;/);
+  assert.match(html, /Tony Anderson &lt;tony\.anderson@mywaltonfl\.gov&gt;/);
   assert.match(html, /Meetings and agendas/);
   assert.match(html, /County budget/);
   assert.match(html, /Boards and committees/);
