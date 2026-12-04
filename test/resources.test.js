@@ -21,7 +21,13 @@ test("builders resources page stays on this domain and uses the shared list", as
   assert.match(html, /<link rel="canonical" href="https:\/\/waltonbuildersnetwork\.org\/resources">/);
   assert.match(html, /href="\/resources">Resources<\/a>/);
   assert.match(html, /Dan Curry/);
-  assert.match(html, /Coming later/);
+  assert.match(html, /Meetings and agendas/);
+  assert.match(html, /County budget/);
+  assert.match(html, /Boards and committees/);
+  assert.equal(html.includes("Coming later"), false);
+  assert.equal(html.includes('id="coming-later"'), false);
+  assert.equal(html.includes("HOA documents"), false);
+  assert.equal(html.includes("County staff contacts"), false);
   assert.equal(/[\u2013\u2014]/.test(html), false);
   assert.equal(html.includes("https://waltonleaders.org/resources"), false);
 
